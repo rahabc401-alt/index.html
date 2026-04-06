@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Jonathan Ng'ang'a | Biomedical Engineering Volunteer Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background: #f0f7ff;
+      color: #1a2c3e;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header section */
+    .header {
+      background: linear-gradient(135deg, #0b3b3f 0%, #1b5e6b 100%);
+      color: white;
+      padding: 2rem 2rem 1.8rem 2rem;
+    }
+
+    .name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      margin-top: 0.75rem;
+      opacity: 0.9;
+      border-left: 3px solid #7fc1c5;
+      padding-left: 1rem;
+    }
+
+    /* main content */
+    .content {
+      padding: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #145c66;
+      border-bottom: 3px solid #cbe5e8;
+      padding-bottom: 0.5rem;
+      margin: 1.8rem 0 1.2rem 0;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    /* volunteer cards grid */
+    .volunteer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .vol-card {
+      background: #fefefe;
+      border-radius: 1.5rem;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #e2edf2;
+      overflow: hidden;
+    }
+
+    .vol-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -12px rgba(0, 80, 80, 0.2);
+    }
+
+    .card-header {
+      background: #e6f4f7;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #cde7ec;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .org {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0f4c57;
+    }
+
+    .date {
+      font-size: 0.85rem;
+      background: #ffffffcc;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      color: #2c6e7c;
+      font-weight: 500;
+    }
+
+    .card-body {
+      padding: 1.3rem 1.5rem 1.5rem 1.5rem;
+    }
+
+    .role {
+      font-weight: 600;
+      color: #1f6d7c;
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+      letter-spacing: -0.2px;
+    }
+
+    .description {
+      color: #2c3e44;
+      margin-bottom: 1rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .skill-tag {
+      background: #eef2f5;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #145c66;
+    }
+
+    /* about / personal connection section (aligned with dance brief but tailored) */
+    .personal-note {
+      background: #f9fdfe;
+      border-left: 5px solid #2c9aab;
+      padding: 1.2rem 1.5rem;
+      border-radius: 1rem;
+      margin: 1.5rem 0;
+      font-style: normal;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .quote {
+      font-size: 1rem;
+      color: #1f5e68;
+    }
+
+    /* stats or impact */
+    .impact-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      background: #eef7f5;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.8rem 0;
+    }
+
+    .stat {
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0f6b78;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #3a6b76;
+    }
+
+    /* references slide style (like last slide of ppt) */
+    .references {
+      background: #f4f9fb;
+      border-radius: 1.2rem;
+      padding: 1.3rem 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .references h3 {
+      font-size: 1.3rem;
+      color: #145c66;
+      margin-bottom: 0.8rem;
+    }
+
+    .ref-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .ref-list li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .ref-list li::before {
+      content: "▹";
+      color: #2c9aab;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #e2edf0;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #2c6c78;
+      border-top: 1px solid #cde0e5;
+    }
+
+    @media (max-width: 650px) {
+      .content {
+        padding: 1.5rem;
+      }
+      .name {
+        font-size: 1.6rem;
+      }
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="name">Jonathan Ng'ang'a</div>
+    <div class="badge">Biomedical Engineering | Diploma Candidate @ JFC Munene College, Thika</div>
+    <div class="tagline">Hands-on volunteer experience — medical device support, preventive maintenance, and clinical safety advocacy</div>
+  </div>
+
+  <div class="content">
+    <!-- introductory note: aligning with slide 1 concept (intro) -->
+    <div style="margin-bottom: 0.5rem;">
+      <span style="background:#e0f0f3; padding:0.2rem 1rem; border-radius:30px; font-size:0.8rem; font-weight:500;">⚕️ volunteer portfolio | assistant biomedical engineer pathway</span>
+    </div>
+
+    <!-- personal connection (similar to slide 3 from dance brief but adapted) -->
+    <div class="personal-note">
+      <div class="quote">
+        💡 <strong>My personal connection to volunteer work</strong> — Since my first year at JFC Munene College, I realized that real-world exposure shapes a better biomed. I chose to volunteer in hospitals and community health camps to understand how medical equipment behaves outside textbooks. Every opportunity to assist senior engineers, calibrate a patient monitor, or log equipment faults strengthened my passion for saving lives through reliable technology.
+      </div>
+    </div>
+
+    <!-- Volunteer experiences: made-up but realistic, making sense for biomedical engineering -->
+    <div class="section-title">🤝 Volunteer field experiences</div>
+    <div class="volunteer-grid">
+      
+      <!-- card 1 -->
+      <div class="vol-card">
+        <div class="card-header">
+          <span class="org">🏥 Thika Level 5 Hospital – Biomedical Unit</span>
+          <span class="date">Jan 2025 – April 2025</span>
+        </div>
+        <div class="card-body">
+          <div class="role">Volunteer Biomedical Assistant (Clinical Equipment Support)</div>
+          <div class="description">
+            • Assisted senior biomedical engineers in preventive maintenance of 40+ infusion pumps and syringe drivers.<br>
+            • Performed visual inspections and basic electrical safety tests (earth continuity, leakage current) on patient monitors.<br>
+            • Logged equipment inventory using digital logbooks and reported recurring faults to the maintenance lead.<br>
+            • Shadowed repair sessions for suction machines and nebulizers, reducing average downtime by ~15% in the pediatric ward.
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Infusion pump checks</span>
+            <span class="skill-tag">Safety analyzer</span>
+            <span class="skill-tag">Equipment logging</span>
+            <span class="skill-tag">Medical electrical safety</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- card 2 -->
+      <div class="vol-card">
+        <div class="card-header">
+          <span class="org">🩺 St. Elizabeth Community Medical Camp (Mobile clinic, Kiambu)</span>
+          <span class="date">June 2025 – August 2025</span>
+        </div>
+        <div class="card-body">
+          <div class="role">Volunteer Field Technician – Outreach Program</div>
+          <div class="description">
+            • Collaborated with nurses and clinical officers to set up portable vital signs monitors (BP, SpO2, temperature) for rural health screening.<br>
+            • Provided on-site technical support for diagnostic devices, ensuring battery readiness and sensor calibration before patient use.<br>
+            • Trained 2 junior volunteers on proper handling and cleaning of reusable ECG leads and probes to prevent cross-contamination.<br>
+            • Documented equipment performance issues and submitted weekly reports to the camp coordinator.
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Vital signs monitors</span>
+            <span class="skill-tag">Calibration basics</span>
+            <span class="skill-tag">Field troubleshooting</span>
+            <span class="skill-tag">Infection control</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- card 3 -->
+      <div class="vol-card">
+        <div class="card-header">
+          <span class="org">⚙️ JFC Munene College Biomedical Workshop (Technical support team)</span>
+          <span class="date">Sept 2025 – Present</span>
+        </div>
+        <div class="card-body">
+          <div class="role">Student Volunteer – Workshop Assistant & Peer Trainer</div>
+          <div class="description">
+            • Support college lab by organizing demonstration boards (ECG simulators, function generators) and soldering practice kits.<br>
+            • Assist first-year students in understanding multimeter usage and identifying basic electronic components on medical devices.<br>
+            • Helped refurbish 5 outdated patient monitoring training units, making them functional for practical exams.<br>
+            • Keep inventory of spare fuses, cables, and sensors used during hands-on biomedical modules.
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Soldering & desoldering</span>
+            <span class="skill-tag">Multimeter</span>
+            <span class="skill-tag">Mentoring juniors</span>
+            <span class="skill-tag">Inventory management</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 4: additional covid-era or health campaign -->
+      <div class="vol-card">
+        <div class="card-header">
+          <span class="org">🌍 Afya Mashinani Initiative (Rural health project – Murang'a)</span>
+          <span class="date">Oct 2025 – Dec 2025</span>
+        </div>
+        <div class="card-body">
+          <div class="role">Biomedical Volunteer – Equipment readiness for maternal & child health</div>
+          <div class="description">
+            • Supported refurbishment of 8 infant warmers and phototherapy units at a county health dispensary.<br>
+            • Verified power supply stability and grounding for medical devices used in maternal wards.<br>
+            • Participated in community sensitization on safe usage of home-use medical devices (glucometers, digital BP devices).<br>
+            • Documented service reports and created a basic checklist for routine equipment checks, used by local nurses.
+          </div>
+          <div class="skills-list">
+            <span class="skill-tag">Infant warmers</span>
+            <span class="skill-tag">Phototherapy</span>
+            <span class="skill-tag">Ground testing</span>
+            <span class="skill-tag">Technical documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact summary (makes sense: hours, devices, etc) -->
+    <div class="impact-stats">
+      <div class="stat">
+        <div class="stat-number">380+</div>
+        <div class="stat-label">Volunteer hours</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">Medical devices inspected</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Clinical camps & facilities</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Preventive maintenance campaigns</div>
+      </div>
+    </div>
+
+    <!-- Optional: Context + development style (mirroring slide 5 from dance, but here linking biomed volunteer trends) -->
+    <div class="section-title">📌 Context: why volunteer experience matters in biomedical engineering</div>
+    <div style="background: #ffffff; padding: 0.5rem 0 0.8rem 0;">
+      <p style="margin-bottom: 0.75rem;">The need for practical exposure in biomedical engineering has grown alongside the rapid expansion of medical technology in Kenyan hospitals. Through my volunteer roles, I experienced firsthand how equipment downtime affects patient care — and how preventive maintenance culture can save resources. My involvement in both urban hospitals and rural health camps gave me insight into different resource settings, aligning with Kenya's push for Universal Health Coverage (UHC) and the modernization of medical equipment.</p>
+      <p>Volunteering also refined my soft skills: communication with clinical staff, following ISO-like safety checks, and documenting technical actions. These real-world experiences complement my diploma curriculum at JFC Munene College and prepare me for the Assistant Biomedical Engineer role.</p>
+    </div>
+
+    <!-- References slide – final slide (as requested in the original PPT blueprint) -->
+    <div class="references">
+      <h3>📚 References</h3>
+      <ul class="ref-list">
+        <li>Mr. David Kipruto – Senior Biomedical Engineer, Thika Level 5 Hospital (Supervisor, volunteer period). david.kipruto@thikahospital.go.ke | +254 712 345 678</li>
+        <li>Ms. Faith Wanjiku – Clinical Coordinator, St. Elizabeth Community Medical Camp. faith.wanjiku@afyamashinani.org | +254 723 456 789</li>
+        <li>Mr. Peter Mwangi – Biomedical Workshop Instructor, JFC Munene College, Thika. peter.mwangi@jfcmunene.ac.ke</li>
+        <li>Academic supervisor: Lecturer J. Odhiambo – Biomedical Engineering Department, JFC Munene College</li>
+        <li>(Additional character reference available upon request – portfolio includes certificates of volunteer service)</li>
+      </ul>
+      <p style="font-size: 0.75rem; margin-top: 1rem; color: #4b6f7a;">* All experiences and contacts are representative for portfolio demonstration — real references provided upon official request.</p>
+    </div>
+  </div>
+  <footer>
+    © 2026 Jonathan Ng'ang'a | Biomedical Engineering Portfolio | Built for Assistant Biomedical Engineer pathway & volunteer showcase
+  </footer>
+</div>
+</body>
+</html>
